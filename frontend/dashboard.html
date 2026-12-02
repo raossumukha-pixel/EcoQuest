@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <script>
+    // Protect dashboard from unauthorized access
+    const token = localStorage.getItem("ecoquestToken");
+
+    const userName = localStorage.getItem("ecoquestUserName");
+
+    if (!token || !userName) {
+        window.location.replace("login.html");
+    }
+</script>
+
+    <!-- ================= BASIC SETUP ================= -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+          content="#08150e">
+
+    <meta name="description"
+          content="EcoQuest - Gamified environmental education platform">
+
+    <title>EcoQuest | Make Every Action Count</title>
+
+
+    <!-- ================= CSS ================= -->
+
+   <link rel="stylesheet" href="style.css">
+
+
+    <!-- ================= GOOGLE FONTS ================= -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- ================= ICONS ================= -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     FALLING LEAVES BACKGROUND
+===================================================== -->
+
+<div id="leaves-container"></div>
+
+
+<!-- =====================================================
+     MAIN APP
+===================================================== -->
+
+<div class="app-shell">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="brand">
+
+            <span class="brand-mark">
+                🌿
+            </span>
+
+            <span class="brand-name">
+                EcoQuest
+            </span>
+
+        </div>
+
+
+        <!-- USER PROFILE -->
+<div class="profile-mini">
+
+    <div class="avatar" id="sidebarAvatar">
+        U
+    </div>
+
+    <div class="profile-info">
+        <b id="sidebarName">User</b>
+
+        <small id="sidebarLevel">
+            Eco Explorer · Level 1
+        </small>
+    </div>
+
+</div>
+
+        <!-- NAVIGATION -->
+
+        <nav class="nav">
+
+
+            <p class="nav-label">
+                WORKSPACE
+            </p>
+
+
+            <a class="nav-link active"
+               href="#dashboard"
+               data-page="dashboard">
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a class="nav-link"
+               href="#missions"
+               data-page="missions">
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                </span>
+
+                Missions
+
+            </a>
+
+
+            <a class="nav-link"
+               href="#games"
+               data-page="games">
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-gamepad"></i>
+                </span>
+
+                Eco Games
+
+            </a>
+
+
+            <a class="nav-link"
+               href="#quiz"
+               data-page="quiz">
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </span>
+
+                Quiz Zone
+
+            </a>
+
+
+            <a class="nav-link"
+               href="#leaderboard"
+               data-page="leaderboard">
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-trophy"></i>
+                </span>
+
+                Leaderboard
+
+            </a>
+
+
+            <!-- ACCOUNT -->
+
+            <p class="nav-label">
+                ACCOUNT
+            </p>
+
+
+            <a class="nav-link"
+               href="#profile"
+               data-page="profile">
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+
+                My Profile
+
+            </a>
+
+
+            <a class="nav-link"
+               href="#settings"
+               data-page="settings">
+
+                <span class="nav-icon">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+
+                Settings
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+
+            <!-- ECO TIP -->
+
+            <div class="eco-tip">
+
+                <div class="eco-tip-heading">
+
+                    <span>
+                        💡
+                    </span>
+
+                    Today's Eco Tip
+
+                </div>
+
+<p id="ecoTipText">
+    Carry a reusable bottle and avoid
+    single-use plastic to protect our planet.
+</p>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+
+            <button class="logout-btn"
+                    id="logoutBtn">
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                Sign out
+
+            </button>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <!-- MOBILE MENU -->
+
+            <button class="mobile-menu"
+                    id="menuBtn">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+
+            <!-- PAGE BREADCRUMB -->
+
+            <div class="crumb">
+
+                <span class="crumb-home">
+                    EcoQuest
+                </span>
+
+                <span class="crumb-divider">
+                    /
+                </span>
+
+                <b id="pageTitle">
+                    Dashboard
+                </b>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="top-actions">
+
+
+                <!-- NOTIFICATIONS -->
+
+                <button class="icon-btn"
+                        title="Notifications"
+                        id="notificationBtn">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <!-- USER AVATAR -->
+<div class="avatar small" id="topAvatar">
+    U
+</div>
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             DYNAMIC PAGE CONTENT
+        ================================================== -->
+
+        <div class="content"
+             id="content">
+
+
+            <!-- JavaScript renders dashboard,
+                 missions, games, quiz,
+                 leaderboard and profile here -->
+
+
+        </div>
+
+
+
+    </main>
+
+
+
+</div>
+
+
+
+<!-- =====================================================
+     MODAL SYSTEM
+===================================================== -->
+
+<div class="modal-overlay"
+     id="modalOverlay">
+
+
+    <div class="modal"
+         id="modalContent">
+
+
+        <!-- Modal content will be inserted by JavaScript -->
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     EARTH ANIMATION ELEMENT
+===================================================== -->
+<!-- =========================================
+     REALISTIC ROTATING EARTH
+========================================= -->
+
+<div class="earth-decoration">
+
+    <div class="earth-planet">
+
+        <div class="earth-texture"></div>
+
+        <div class="earth-shadow"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+<script src="ecoquest-data.js"></script>
+<script src="app.js"></script>
+<script src="ecoguide.js"></script>
+
+
+<!-- =====================================================
+     FALLING LEAVES
+===================================================== -->
+
+<script>
+
+    const leavesContainer =
+        document.getElementById("leaves-container");
+
+    const leafSymbols = [
+        "🍃",
+        "🌿",
+        "🍂"
+    ];
+
+
+    function createLeaf() {
+
+        const leaf =
+            document.createElement("span");
+
+        leaf.classList.add("leaf");
+
+
+        leaf.innerHTML =
+            leafSymbols[
+                Math.floor(
+                    Math.random() *
+                    leafSymbols.length
+                )
+            ];
+
+
+        leaf.style.left =
+            Math.random() * 100 + "vw";
+
+
+        leaf.style.animationDuration =
+            Math.random() * 8 + 8 + "s";
+
+
+        leaf.style.animationDelay =
+            Math.random() * 5 + "s";
+
+
+        leaf.style.fontSize =
+            Math.random() * 12 + 12 + "px";
+
+
+        leaf.style.opacity =
+            Math.random() * 0.4 + 0.2;
+
+
+        leavesContainer.appendChild(leaf);
+
+
+        setTimeout(() => {
+
+            leaf.remove();
+
+        }, 18000);
+
+    }
+
+
+    // Create leaves continuously
+
+    setInterval(createLeaf, 1200);
+
+
+    // Initial leaves
+
+    for (let i = 0; i < 15; i++) {
+
+        createLeaf();
+
+    }
+
+
+</script>
+
+
+</body>
+
+</html>

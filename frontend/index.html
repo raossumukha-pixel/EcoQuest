@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EcoQuest</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=DM+Sans:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #020b05;
+    font-family: 'DM Sans', sans-serif;
+    color: white;
+}
+
+/* BACKGROUND */
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 55%,
+        #143c22 0%,
+        #07190d 40%,
+        #020b05 100%);
+}
+
+/* GLOW */
+
+.glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: #19ff6a;
+    filter: blur(150px);
+    opacity: 0.12;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* STARS / PARTICLES */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #75ff9a;
+    box-shadow: 0 0 12px #75ff9a;
+    opacity: 0;
+    animation: floatParticle 4s infinite ease-in-out;
+}
+
+@keyframes floatParticle {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-100px);
+    }
+}
+
+/* GROUND */
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 20%;
+    background:
+        linear-gradient(to top,
+        #031107,
+        #092716,
+        transparent);
+    border-top: 1px solid rgba(65,255,117,0.15);
+}
+
+/* TREE FOREST */
+
+.forest {
+    position: absolute;
+    bottom: 11%;
+    width: 100%;
+    height: 70%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-evenly;
+    padding: 0 2%;
+}
+
+.tree {
+    position: relative;
+    width: 70px;
+    height: 260px;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    animation: growTree 0.65s cubic-bezier(.18,.89,.32,1.28) forwards;
+}
+
+@keyframes growTree {
+    0% {
+        transform: scaleY(0);
+    }
+
+    70% {
+        transform: scaleY(1.12);
+    }
+
+    100% {
+        transform: scaleY(1);
+    }
+}
+
+/* TREE TRUNK */
+
+.trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 13px;
+    height: 42%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg,#51351e,#9a6b39,#51351e);
+    border-radius: 5px;
+}
+
+/* TREE LEAVES */
+
+.leaves {
+    position: absolute;
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.leaf-layer {
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 90px solid #0b6e32;
+    position: relative;
+    margin-top: -35px;
+    filter: drop-shadow(0 0 12px rgba(25,255,90,0.12));
+}
+
+.leaf-layer:nth-child(2) {
+    border-left-width: 32px;
+    border-right-width: 32px;
+    border-bottom-width: 75px;
+    border-bottom-color: #159844;
+}
+
+.leaf-layer:nth-child(3) {
+    border-left-width: 24px;
+    border-right-width: 24px;
+    border-bottom-width: 60px;
+    border-bottom-color: #24bd58;
+}
+
+.leaf-layer:nth-child(4) {
+    border-left-width: 16px;
+    border-right-width: 16px;
+    border-bottom-width: 45px;
+    border-bottom-color: #46df72;
+}
+
+/* TREE VARIATIONS */
+
+.tree:nth-child(odd) {
+    height: 200px;
+}
+
+.tree:nth-child(3n) {
+    height: 310px;
+}
+
+.tree:nth-child(4n) {
+    height: 240px;
+}
+
+.tree:nth-child(5n) {
+    height: 180px;
+}
+
+/* TITLE */
+
+.title-container {
+    position: absolute;
+    top: 38%;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+}
+
+.title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(40px, 8vw, 110px);
+    font-weight: 900;
+    letter-spacing: 8px;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #9dffb7,
+        #1ce85b
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    text-shadow:
+        0 0 30px rgba(45,255,100,0.2);
+
+    transform: translateY(-120vh) rotate(-8deg);
+    opacity: 0;
+
+    animation: titleDrop 1.3s cubic-bezier(.15,.85,.35,1.25) 3.2s forwards;
+}
+
+@keyframes titleDrop {
+
+    0% {
+        transform: translateY(-120vh) rotate(-8deg);
+        opacity: 0;
+    }
+
+    65% {
+        transform: translateY(20px) rotate(2deg);
+        opacity: 1;
+    }
+
+    80% {
+        transform: translateY(-12px) rotate(-1deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+}
+
+/* IMPACT */
+
+.impact {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #48ff82;
+    border-radius: 50%;
+    transform: translate(-50%,-50%) scale(0);
+    opacity: 0;
+    animation: impact 0.8s 4.35s ease-out;
+}
+
+@keyframes impact {
+    0% {
+        transform: translate(-50%,-50%) scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%,-50%) scale(20);
+        opacity: 0;
+    }
+}
+
+/* SUBTITLE */
+
+.subtitle {
+    margin-top: 20px;
+    letter-spacing: 4px;
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #b7f6ca;
+    opacity: 0;
+    animation: subtitleAppear 0.8s 4.7s forwards;
+}
+
+@keyframes subtitleAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+/* LOADING BAR */
+
+.loading {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: 200px;
+    opacity: 0;
+    animation: fadeIn 1s 4.8s forwards;
+}
+
+.loading-text {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #8bbf9b;
+    margin-bottom: 10px;
+}
+
+.loading-bar {
+    width: 200px;
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 0;
+    background: #35ed72;
+    box-shadow: 0 0 15px #35ed72;
+    animation: progress 2s 4.8s linear forwards;
+}
+
+@keyframes progress {
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* SCREEN TRANSITION */
+
+.fade-out {
+    animation: screenFade 1s forwards;
+}
+
+@keyframes screenFade {
+    to {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    .tree {
+        width: 40px;
+    }
+
+    .leaf-layer {
+        border-left-width: 25px;
+        border-right-width: 25px;
+        border-bottom-width: 60px;
+    }
+
+    .leaf-layer:nth-child(2) {
+        border-left-width: 20px;
+        border-right-width: 20px;
+        border-bottom-width: 50px;
+    }
+
+    .leaf-layer:nth-child(3) {
+        border-left-width: 15px;
+        border-right-width: 15px;
+        border-bottom-width: 40px;
+    }
+
+    .leaf-layer:nth-child(4) {
+        border-left-width: 10px;
+        border-right-width: 10px;
+        border-bottom-width: 30px;
+    }
+
+    .title {
+        letter-spacing: 3px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene" id="scene">
+
+    <div class="glow"></div>
+
+    <div class="particles" id="particles"></div>
+
+    <!-- FOREST -->
+    <div class="forest" id="forest"></div>
+
+    <div class="ground"></div>
+
+    <!-- TITLE -->
+    <div class="title-container">
+
+        <h1 class="title">
+            ECOQUEST
+        </h1>
+
+        <div class="impact"></div>
+
+        <p class="subtitle">
+            Make Every Action Count
+        </p>
+
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading">
+
+        <div class="loading-text">
+            GROWING A GREENER FUTURE...
+        </div>
+
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* CREATE TREES */
+
+const forest = document.getElementById("forest");
+
+const treeCount = 13;
+
+for(let i = 0; i < treeCount; i++){
+
+    const tree = document.createElement("div");
+
+    tree.className = "tree";
+
+    tree.style.animationDelay =
+        (0.5 + i * 0.18) + "s";
+
+    tree.innerHTML = `
+        <div class="trunk"></div>
+
+        <div class="leaves">
+            <div class="leaf-layer"></div>
+            <div class="leaf-layer"></div>
+            <div class="leaf-layer"></div>
+            <div class="leaf-layer"></div>
+        </div>
+    `;
+
+    forest.appendChild(tree);
+}
+
+
+/* PARTICLES */
+
+const particles =
+    document.getElementById("particles");
+
+for(let i = 0; i < 50; i++){
+
+    const particle =
+        document.createElement("span");
+
+    particle.className = "particle";
+
+    particle.style.left =
+        Math.random() * 100 + "%";
+
+    particle.style.top =
+        Math.random() * 100 + "%";
+
+    particle.style.animationDelay =
+        Math.random() * 5 + "s";
+
+    particle.style.animationDuration =
+        (3 + Math.random() * 5) + "s";
+
+    particles.appendChild(particle);
+}
+
+
+/* TRANSITION TO LOGIN */
+setTimeout(() => {
+
+    document.getElementById("scene")
+        .classList.add("fade-out");
+
+    setTimeout(() => {
+
+        window.location.href = "login.html";
+
+    }, 1000);
+
+}, 7000);
+
+</script>
+
+</body>
+</html>

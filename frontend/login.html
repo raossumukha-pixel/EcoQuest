@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoQuest | Authentication</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@700;900&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: #041008;
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, #123c20 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #10371c 0, transparent 35%);
+    z-index: -2;
+}
+
+.background-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: #00ff55;
+    filter: blur(160px);
+    opacity: 0.08;
+    top: 20%;
+    left: 40%;
+    z-index: -1;
+}
+
+/* PARTICLES */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    color: #65ff91;
+    opacity: 0.25;
+    animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-30px);
+    }
+}
+
+/* MAIN */
+
+.container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 480px;
+    align-items: center;
+    gap: 50px;
+    padding: 60px 8%;
+}
+
+/* BRAND */
+
+.brand-section {
+    max-width: 650px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 70px;
+}
+
+.logo-icon {
+    font-size: 35px;
+}
+
+.brand-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(40px, 5vw, 75px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.brand-title span {
+    color: #42f779;
+}
+
+.brand-description {
+    font-size: 18px;
+    color: #b3c9b9;
+    line-height: 1.8;
+    max-width: 540px;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.feature {
+    border: 1px solid #244d31;
+    background: rgba(13,40,22,0.7);
+    padding: 12px 18px;
+    border-radius: 50px;
+    color: #a9edbb;
+    font-size: 14px;
+}
+
+/* AUTH CARD */
+
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(9,27,15,0.93);
+    border: 1px solid #245034;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+    backdrop-filter: blur(20px);
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-heading {
+    margin-bottom: 28px;
+}
+
+.card-heading h2 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.card-heading p {
+    color: #8fae98;
+}
+
+/* TABS */
+
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #07170c;
+    border: 1px solid #1e4229;
+    border-radius: 12px;
+    padding: 5px;
+    margin-bottom: 25px;
+}
+
+.tab {
+    border: none;
+    border-radius: 9px;
+    padding: 13px;
+    color: #91aa98;
+    background: transparent;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.tab.active {
+    color: #041009;
+    background: #36e66e;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #c6dfcd;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #285237;
+    background: #0b2012;
+    border-radius: 11px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #39ed70;
+    box-shadow: 0 0 0 3px rgba(57,237,112,0.1);
+}
+
+.form-group select option {
+    background: #0b2012;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 50px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #7fac8a;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.role-description {
+    font-size: 12px;
+    color: #86a790;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0 22px;
+    font-size: 13px;
+    color: #9db7a4;
+}
+
+.remember {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.form-options a {
+    color: #4ff37d;
+    text-decoration: none;
+}
+
+/* BUTTON */
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #38e76f, #15b84c);
+    border: none;
+    border-radius: 12px;
+    color: #041009;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(34,226,99,0.2);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* MESSAGE */
+
+.message {
+    display: none;
+    margin-bottom: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.message.error {
+    display: block;
+    background: #3a1717;
+    border: 1px solid #8e3838;
+    color: #ffaaaa;
+}
+
+.message.success {
+    display: block;
+    background: #10371d;
+    border: 1px solid #28753d;
+    color: #8dffac;
+}
+
+.footer-text {
+    text-align: center;
+    margin-top: 22px;
+    color: #779680;
+    font-size: 12px;
+}
+
+/* REGISTER ONLY */
+
+.register-only {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .container {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 40px 20px;
+    }
+
+    .brand-section {
+        text-align: center;
+    }
+
+    .logo {
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+
+    .brand-description {
+        margin: auto;
+    }
+
+    .features {
+        justify-content: center;
+    }
+}
+
+@media(max-width:500px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .brand-title {
+        font-size: 40px;
+    }
+
+    .container {
+        gap: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+    <!-- BRANDING -->
+
+    <section class="brand-section">
+
+        <div class="logo">
+            <span class="logo-icon">🌱</span>
+            <span>EcoQuest</span>
+        </div>
+
+        <h1 class="brand-title">
+            Make Every<br>
+            Action <span>Count.</span>
+        </h1>
+
+        <p class="brand-description">
+            Join a community creating a greener future.
+            Complete environmental missions, learn through
+            games, earn rewards and make your impact visible.
+        </p>
+
+        <div class="features">
+            <div class="feature">🌍 Environmental Missions</div>
+            <div class="feature">🏆 Green Points</div>
+            <div class="feature">🎮 Learn & Play</div>
+            <div class="feature">🌱 Real Impact</div>
+        </div>
+
+    </section>
+
+
+    <!-- AUTHENTICATION -->
+
+    <section class="auth-card">
+
+        <div class="card-heading">
+
+            <h2 id="formTitle">Welcome back 👋</h2>
+
+            <p id="formSubtitle">
+                Login to continue your green journey.
+            </p>
+
+        </div>
+
+
+        <!-- TABS -->
+
+        <div class="tabs">
+
+            <button class="tab active"
+                    id="loginTab"
+                    onclick="switchMode('login')">
+                Login
+            </button>
+
+            <button class="tab"
+                    id="registerTab"
+                    onclick="switchMode('register')">
+                Register
+            </button>
+
+        </div>
+
+
+        <div class="message" id="message"></div>
+
+
+        <form id="authForm">
+
+            <!-- NAME -->
+
+            <div class="form-group register-only"
+                 id="nameGroup">
+
+                <label>Full Name</label>
+
+                <input type="text"
+                       id="fullName"
+                       placeholder="Enter your full name">
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label>Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="Enter your email"
+                       required>
+
+            </div>
+
+
+            <!-- ROLE -->
+
+            <div class="form-group register-only"
+                 id="roleGroup">
+
+                <label>I am registering as</label>
+
+                
+                    <select id="role">
+    <option value="student">
+        🎓 Student
+    </option>
+</select>
+                
+
+                <p class="role-description" id="roleDescription">
+                    Students can participate in missions,
+                    games, quizzes and earn Green Points.
+                </p>
+
+            </div>
+
+
+            <!-- COLLEGE -->
+
+            <div class="form-group register-only"
+                 id="collegeGroup">
+
+                <label>College</label>
+
+                <input type="text"
+                       id="collegeName"
+                       placeholder="Enter your college name">
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <div class="password-wrapper">
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Enter your password"
+                           required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword()">
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="form-group register-only"
+                 id="confirmGroup">
+
+                <label>Confirm Password</label>
+
+                <input type="password"
+                       id="confirmPassword"
+                       placeholder="Confirm your password">
+
+            </div>
+
+
+            <!-- LOGIN OPTIONS -->
+
+            <div class="form-options"
+                 id="loginOptions">
+
+                <label class="remember">
+
+                    <input type="checkbox"
+                           id="rememberMe">
+
+                    Remember me
+
+                </label>
+
+                <a href="#"
+                   onclick="forgotPassword(event)">
+                    Forgot password?
+                </a>
+
+            </div>
+
+
+            <button type="submit"
+                    class="submit-btn"
+                    id="submitButton">
+
+                Login to EcoQuest →
+
+            </button>
+
+        </form>
+
+
+        <div class="footer-text">
+            🌿 Every small action creates a greener future.
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+/* PARTICLES */
+
+const particlesContainer =
+    document.getElementById("particles");
+
+for(let i = 0; i < 25; i++){
+
+    const particle = document.createElement("span");
+
+    particle.className = "particle";
+
+    particle.textContent = "✦";
+
+    particle.style.left =
+        Math.random() * 100 + "%";
+
+    particle.style.top =
+        Math.random() * 100 + "%";
+
+    particle.style.animationDelay =
+        Math.random() * 8 + "s";
+
+    particle.style.fontSize =
+        (8 + Math.random() * 15) + "px";
+
+    particlesContainer.appendChild(particle);
+}
+
+
+/* MODE */
+
+let currentMode = "login";
+
+function switchMode(mode){
+
+    currentMode = mode;
+
+    const isRegister = mode === "register";
+
+    document.getElementById("loginTab")
+        .classList.toggle("active", !isRegister);
+
+    document.getElementById("registerTab")
+        .classList.toggle("active", isRegister);
+
+    document.querySelectorAll(".register-only")
+        .forEach(element => {
+            element.style.display =
+                isRegister ? "block" : "none";
+        });
+
+    document.getElementById("loginOptions")
+        .style.display =
+        isRegister ? "none" : "flex";
+
+    document.getElementById("formTitle").textContent =
+        isRegister ? "Create your account 🌱" : "Welcome back 👋";
+
+    document.getElementById("formSubtitle").textContent =
+        isRegister
+        ? "Join EcoQuest and start making a difference."
+        : "Login to continue your green journey.";
+
+    document.getElementById("submitButton").textContent =
+        isRegister ? "Create Account →" : "Login to EcoQuest →";
+
+    document.getElementById("message").className = "message";
+    document.getElementById("message").textContent = "";
+}
+
+
+/* ROLE DESCRIPTION */
+
+document.getElementById("role")
+.addEventListener("change", function(){
+
+    const descriptions = {
+        student:
+        "Students can participate in missions, games, quizzes and earn Green Points.",
+
+        teacher:
+        "Teachers can review student submissions and verify environmental activities.",
+
+        college_admin:
+        "College administrators can manage their college and monitor participation.",
+
+        super_admin:
+        "Super Admins manage the entire EcoQuest platform and participating colleges."
+    };
+
+    document.getElementById("roleDescription")
+        .textContent = descriptions[this.value];
+
+});
+
+
+/* PASSWORD VISIBILITY */
+
+function togglePassword(){
+
+    const password =
+        document.getElementById("password");
+
+    const button =
+        document.querySelector(".toggle-password");
+
+    if(password.type === "password"){
+
+        password.type = "text";
+        button.textContent = "Hide";
+
+    }else{
+
+        password.type = "password";
+        button.textContent = "Show";
+
+    }
+}
+
+
+/* MESSAGE */
+
+function showMessage(text,type){
+
+    const message =
+        document.getElementById("message");
+
+    message.textContent = text;
+
+    message.className =
+        "message " + type;
+
+}
+
+
+/* FORGOT PASSWORD */
+
+function forgotPassword(event){
+
+    event.preventDefault();
+
+    showMessage(
+        "Password recovery will be added in the next phase.",
+        "error"
+    );
+
+}
+
+
+/* AUTHENTICATION */
+
+document.getElementById("authForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const submitButton =
+        document.getElementById("submitButton");
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Please wait...";
+
+    try {
+
+        let endpoint;
+        let payload;
+
+        // =====================================
+        // REGISTER
+        // =====================================
+
+        if (currentMode === "register") {
+
+            const fullName =
+                document.getElementById("fullName").value.trim();
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            const role =
+                document.getElementById("role").value;
+
+            const collegeName =
+                document.getElementById("collegeName").value.trim();
+
+            if (!fullName || !email || !password ||
+                !confirmPassword || !collegeName) {
+
+                showMessage(
+                    "Please fill all fields.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (password !== confirmPassword) {
+
+                showMessage(
+                    "Passwords do not match.",
+                    "error"
+                );
+
+                return;
+            }
+
+            if (password.length < 6) {
+
+                showMessage(
+                    "Password must contain at least 6 characters.",
+                    "error"
+                );
+
+                return;
+            }
+
+            endpoint =
+                "http://localhost:5000/api/auth/register";
+
+            payload = {
+                fullName,
+                email,
+                password,
+                role,
+                collegeName
+            };
+
+        }
+
+        // =====================================
+        // LOGIN
+        // =====================================
+
+        else {
+
+            if (!email || !password) {
+
+                showMessage(
+                    "Please enter your email and password.",
+                    "error"
+                );
+
+                return;
+            }
+
+            endpoint =
+                "http://localhost:5000/api/auth/login";
+
+            payload = {
+                email,
+                password
+            };
+
+        }
+
+        // =====================================
+        // SEND REQUEST
+        // =====================================
+
+        const response = await fetch(endpoint, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(payload)
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                data.error ||
+                "Authentication failed."
+            );
+
+        }
+
+        // =====================================
+        // REGISTRATION SUCCESS
+        // =====================================
+
+        if (currentMode === "register") {
+
+            showMessage(
+                "Account created successfully! Please login.",
+                "success"
+            );
+
+            // Switch to login mode
+            setTimeout(() => {
+
+                switchMode("login");
+
+                document.getElementById("email").value =
+                    email;
+
+                document.getElementById("password").value =
+                    "";
+
+                showMessage(
+                    "Account created successfully! Please login.",
+                    "success"
+                );
+
+            }, 800);
+
+            return;
+
+        }
+
+        // =====================================
+        // LOGIN SUCCESS
+        // =====================================
+
+        const user =
+            data.user || data;
+
+        const token =
+            data.token ||
+            data.accessToken ||
+            data.jwt;
+
+        if (!token) {
+
+            throw new Error(
+                "Login successful response is missing the token."
+            );
+
+        }
+
+        const fullName =
+            user.full_name ||
+            user.fullName ||
+            user.name ||
+            email.split("@")[0];
+
+        const userId =
+            user.user_id ||
+            user.userId ||
+            user.id ||
+            "";
+
+        const collegeName =
+            user.college_name ||
+            user.collegeName ||
+            user.college ||
+            "";
+
+        // =====================================
+        // CLEAR PREVIOUS ACCOUNT
+        // =====================================
+
+        localStorage.removeItem("ecoquestToken");
+        localStorage.removeItem("ecoquestUserName");
+        localStorage.removeItem("ecoquestEmail");
+        localStorage.removeItem("ecoquestUserId");
+        localStorage.removeItem("ecoquestRole");
+        localStorage.removeItem("ecoquestCollege");
+
+        // =====================================
+        // SAVE CURRENT ACCOUNT
+        // =====================================
+
+        localStorage.setItem(
+            "ecoquestToken",
+            token
+        );
+
+        localStorage.setItem(
+            "ecoquestUserName",
+            fullName
+        );
+
+        localStorage.setItem(
+            "ecoquestEmail",
+            user.email || email
+        );
+
+        localStorage.setItem(
+            "ecoquestUserId",
+            userId
+        );
+
+        localStorage.setItem(
+            "ecoquestRole",
+            user.role || "student"
+        );
+
+        localStorage.setItem(
+            "ecoquestCollege",
+            collegeName
+        );
+
+        console.log("LOGIN USER:", user);
+
+        console.log(
+            "SAVED NAME:",
+            localStorage.getItem("ecoquestUserName")
+        );
+
+        showMessage(
+            "Login successful! Welcome to EcoQuest.",
+            "success"
+        );
+
+        // Redirect after successful login
+        setTimeout(() => {
+
+            window.location.href = "dashboard.html";
+
+        }, 700);
+
+    }
+
+    catch(error) {
+
+        console.error("Authentication error:", error);
+
+        showMessage(
+            error.message ||
+            "Unable to connect to the EcoQuest server.",
+            "error"
+        );
+
+    }
+
+    finally {
+
+        submitButton.disabled = false;
+
+        submitButton.textContent =
+            currentMode === "register"
+            ? "Create Account →"
+            : "Login to EcoQuest →";
+
+    }
+
+});
+/* DEFAULT MODE */
+
+switchMode("login");
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3682 @@
+
+/* ==========================================
+   ECOQUEST - PREMIUM ENVIRONMENTAL UI
+   Theme: Dark Forest | Neon Green | Earth
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #07110c;
+    --background-secondary: #0b1911;
+    --card: #101f16;
+    --card-hover: #15271b;
+
+    --primary: #76ff7a;
+    --primary-dark: #32cd58;
+    --primary-light: #b8ffbd;
+
+    --secondary: #a6e8ad;
+    --accent: #c3ff74;
+
+    --text: #f1fff3;
+    --text-secondary: #a4bba8;
+    --text-muted: #6f8874;
+
+    --border: rgba(123, 255, 139, 0.12);
+    --border-hover: rgba(123, 255, 139, 0.35);
+
+    --danger: #ff6b6b;
+    --warning: #ffd166;
+    --blue: #70d6ff;
+    --purple: #c7a3ff;
+
+    --sidebar-width: 260px;
+
+    --shadow:
+        0 10px 40px rgba(0, 0, 0, 0.25);
+
+    --green-glow:
+        0 0 25px rgba(118, 255, 122, 0.15);
+
+    --radius: 18px;
+    --radius-small: 12px;
+    --green-gradient: linear-gradient(135deg, #32cd58, #76ff7a);
+--lime-gradient: linear-gradient(135deg, #76ff7a, #c3ff74);
+--card-gradient: linear-gradient(145deg, #101f16, #15271b);
+--glow-gradient: radial-gradient(
+    circle,
+    rgba(118, 255, 122, 0.12),
+    transparent 70%
+);
+}
+
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(
+            circle at 85% 5%,
+            rgba(41, 112, 58, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 5% 95%,
+            rgba(30, 94, 48, 0.10),
+            transparent 35%
+        ),
+        var(--background);
+
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #25432d;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* ==========================================
+   FALLING LEAVES
+========================================== */
+
+#leaves-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.leaf {
+    position: absolute;
+    top: -50px;
+    color: rgba(118, 255, 122, 0.35);
+    font-size: 20px;
+    animation: leafFall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes leafFall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: translateY(50vh) rotate(180deg) translateX(40px);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg) translateX(-40px);
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   APP LAYOUT
+========================================== */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+
+    background: rgba(8, 20, 12, 0.95);
+
+    border-right: 1px solid var(--border);
+
+    padding: 25px 18px;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 100;
+
+    backdrop-filter: blur(20px);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 12px;
+    margin-bottom: 35px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        #2ca84b
+    );
+
+    color: #06130a;
+
+    font-size: 22px;
+
+    box-shadow: 0 0 25px rgba(118, 255, 122, 0.25);
+}
+
+.logo-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.logo-text span {
+    color: var(--primary);
+}
+
+.sidebar-section-title {
+    color: var(--text-muted);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    padding: 0 12px;
+    margin: 15px 0;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 15px;
+
+    border-radius: 12px;
+
+    color: var(--text-secondary);
+
+    transition: all 0.3s ease;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+}
+
+.nav-item i {
+    width: 20px;
+    font-size: 17px;
+}
+
+.nav-item:hover {
+    background: rgba(118, 255, 122, 0.07);
+    color: var(--primary);
+    transform: translateX(3px);
+}
+
+.nav-item.active {
+    background: linear-gradient(
+        90deg,
+        rgba(118, 255, 122, 0.15),
+        rgba(118, 255, 122, 0.04)
+    );
+
+    color: var(--primary);
+
+    border: 1px solid rgba(118, 255, 122, 0.12);
+}
+
+.nav-item.active i {
+    color: var(--primary);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+
+    padding: 30px 35px;
+
+    min-height: 100vh;
+}
+
+.content-wrapper {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   TOPBAR
+========================================== */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 35px;
+
+    gap: 20px;
+}
+
+.topbar-left h1 {
+    font-family: 'Outfit', sans-serif;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+.topbar-left p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-button {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+
+    color: var(--text-secondary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.3s;
+}
+
+.icon-button:hover {
+    color: var(--primary);
+    border-color: var(--border-hover);
+    background: var(--card-hover);
+}
+
+.notification-btn {
+    position: relative;
+}
+
+.notification-dot {
+    position: absolute;
+
+    width: 7px;
+    height: 7px;
+
+    background: var(--primary);
+
+    border-radius: 50%;
+
+    top: 9px;
+    right: 9px;
+
+    box-shadow: 0 0 8px var(--primary);
+}
+
+.profile-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-mini-avatar {
+    width: 42px;
+    height: 42px;
+
+    background: linear-gradient(
+        135deg,
+        #76ff7a,
+        #36bd59
+    );
+
+    color: #07110c;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 800;
+}
+
+.profile-mini-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.profile-mini-info strong {
+    font-size: 13px;
+}
+
+.profile-mini-info span {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   CARDS
+========================================== */
+
+.card {
+    background: linear-gradient(
+        145deg,
+        rgba(17, 34, 22, 0.95),
+        rgba(10, 23, 14, 0.95)
+    );
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 24px;
+
+    box-shadow: var(--shadow);
+
+    transition: all 0.3s ease;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    border-color: var(--border-hover);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        var(--shadow),
+        0 0 30px rgba(118, 255, 122, 0.04);
+}
+
+.card-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.card-subtitle {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* ==========================================
+   GRID
+========================================== */
+
+.grid {
+    display: grid;
+    gap: 22px;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* ==========================================
+   DASHBOARD WELCOME
+========================================== */
+
+.welcome-card {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 250px;
+
+    padding: 35px;
+
+    border-radius: 24px;
+
+    background: linear-gradient(
+        120deg,
+        #12391e,
+        #0c2415,
+        #08160d
+    );
+
+    border: 1px solid rgba(118, 255, 122, 0.2);
+
+    margin-bottom: 25px;
+}
+
+.welcome-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    background: radial-gradient(
+        circle,
+        rgba(118, 255, 122, 0.15),
+        transparent 70%
+    );
+
+    right: -100px;
+    top: -150px;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 600px;
+}
+
+.welcome-card h1 {
+    font-family: 'Outfit', sans-serif;
+
+    font-size: 36px;
+    font-weight: 800;
+
+    margin-bottom: 15px;
+}
+
+.welcome-card h1 span {
+    color: var(--primary);
+}
+
+.welcome-card p {
+    color: #b8d4be;
+
+    line-height: 1.7;
+
+    margin-bottom: 22px;
+}
+
+.welcome-earth {
+    position: absolute;
+
+    right: 40px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 230px;
+    height: 230px;
+
+    z-index: 1;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 12px 20px;
+
+    border-radius: 11px;
+
+    font-weight: 600;
+    font-size: 14px;
+
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+
+    color: #06130a;
+
+    box-shadow:
+        0 5px 20px rgba(118, 255, 122, 0.15);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 30px rgba(118, 255, 122, 0.3);
+}
+
+.btn-secondary {
+    background: rgba(118, 255, 122, 0.08);
+
+    border: 1px solid var(--border);
+
+    color: var(--primary);
+}
+
+.btn-secondary:hover {
+    background: rgba(118, 255, 122, 0.15);
+    border-color: var(--border-hover);
+}
+
+.btn-outline {
+    background: transparent;
+
+    border: 1px solid var(--border-hover);
+
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    background: rgba(118, 255, 122, 0.08);
+}
+
+.btn-danger {
+    background: rgba(255, 107, 107, 0.12);
+
+    color: var(--danger);
+
+    border: 1px solid rgba(255, 107, 107, 0.2);
+}
+
+.btn-sm {
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ==========================================
+   STAT CARDS
+========================================== */
+
+.stat-card {
+    padding: 22px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: "";
+
+    position: absolute;
+
+    right: -35px;
+    top: -35px;
+
+    width: 110px;
+    height: 110px;
+
+    background: rgba(118, 255, 122, 0.05);
+
+    border-radius: 50%;
+}
+
+.stat-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+}
+
+.stat-icon.green {
+    color: var(--primary);
+    background: rgba(118, 255, 122, 0.12);
+}
+
+.stat-icon.blue {
+    color: var(--blue);
+    background: rgba(112, 214, 255, 0.12);
+}
+
+.stat-icon.purple {
+    color: var(--purple);
+    background: rgba(199, 163, 255, 0.12);
+}
+
+.stat-icon.yellow {
+    color: var(--warning);
+    background: rgba(255, 209, 102, 0.12);
+}
+
+.stat-value {
+    font-family: 'Outfit', sans-serif;
+
+    font-size: 32px;
+    font-weight: 800;
+
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.stat-change {
+    color: var(--primary);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* ==========================================
+   PROGRESS
+========================================== */
+
+.progress-container {
+    width: 100%;
+    height: 8px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-top: 12px;
+}
+
+.progress-bar {
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #32cd58,
+        #a6ff91
+    );
+
+    border-radius: 20px;
+
+    transition: width 1s ease;
+
+    box-shadow: 0 0 12px rgba(118, 255, 122, 0.25);
+}
+
+.progress-bar.blue {
+    background: linear-gradient(90deg, #43a5d9, #70d6ff);
+}
+
+.progress-bar.purple {
+    background: linear-gradient(90deg, #8b64dd, #c7a3ff);
+}
+
+.progress-bar.yellow {
+    background: linear-gradient(90deg, #d9a438, #ffd166);
+}
+
+/* ==========================================
+   MISSIONS
+========================================== */
+
+.mission-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.mission-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.mission-icon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    font-size: 23px;
+
+    background: rgba(118, 255, 122, 0.1);
+    color: var(--primary);
+}
+
+.mission-points {
+    background: rgba(118, 255, 122, 0.1);
+
+    color: var(--primary);
+
+    padding: 7px 11px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mission-card h3 {
+    font-size: 16px;
+}
+
+.mission-card p {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mission-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+.mission-meta i {
+    color: var(--primary);
+}
+
+.mission-card .btn {
+    margin-top: auto;
+}
+
+/* ==========================================
+   BADGES
+========================================== */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-green {
+    background: rgba(118, 255, 122, 0.1);
+    color: var(--primary);
+}
+
+.badge-blue {
+    background: rgba(112, 214, 255, 0.1);
+    color: var(--blue);
+}
+
+.badge-purple {
+    background: rgba(199, 163, 255, 0.1);
+    color: var(--purple);
+}
+
+.badge-yellow {
+    background: rgba(255, 209, 102, 0.1);
+    color: var(--warning);
+}
+
+.badge-red {
+    background: rgba(255, 107, 107, 0.1);
+    color: var(--danger);
+}
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+
+    gap: 15px;
+}
+
+.section-header h2 {
+    font-family: 'Outfit', sans-serif;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.section-header p {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    margin-top: 5px;
+}
+
+/* ==========================================
+   LEADERBOARD
+========================================== */
+
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 13px;
+
+    background: rgba(255, 255, 255, 0.02);
+
+    border: 1px solid var(--border);
+
+    border-radius: 13px;
+
+    transition: 0.3s;
+}
+
+.leaderboard-item:hover {
+    background: rgba(118, 255, 122, 0.05);
+    border-color: var(--border-hover);
+}
+
+.rank {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    font-weight: 800;
+    font-size: 14px;
+
+    background: var(--background-secondary);
+}
+
+.rank.first {
+    color: #ffd166;
+    background: rgba(255, 209, 102, 0.12);
+}
+
+.rank.second {
+    color: #c0c0c0;
+    background: rgba(192, 192, 192, 0.1);
+}
+
+.rank.third {
+    color: #cd7f32;
+    background: rgba(205, 127, 50, 0.1);
+}
+
+.leaderboard-avatar {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #76ff7a,
+        #2d9c48
+    );
+
+    color: #07110c;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 800;
+}
+
+.leaderboard-info {
+    flex: 1;
+}
+
+.leaderboard-info strong {
+    font-size: 13px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.leaderboard-info span {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.leaderboard-score {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* ==========================================
+   GAMES
+========================================== */
+
+.game-card {
+    position: relative;
+
+    padding: 25px;
+
+    overflow: hidden;
+}
+
+.game-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: -70px;
+    right: -70px;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    background: rgba(118, 255, 122, 0.06);
+}
+
+.game-icon {
+    width: 65px;
+    height: 65px;
+
+    border-radius: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+
+    margin-bottom: 18px;
+
+    background: rgba(118, 255, 122, 0.1);
+    color: var(--primary);
+}
+
+.game-card h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.game-card p {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin-bottom: 18px;
+}
+
+/* ==========================================
+   QUIZ
+========================================== */
+
+.quiz-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.quiz-question {
+    font-family: 'Outfit', sans-serif;
+
+    font-size: 24px;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    margin: 25px 0;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 16px;
+
+    border: 1px solid var(--border);
+
+    background: var(--background-secondary);
+
+    border-radius: 13px;
+
+    color: var(--text);
+
+    transition: 0.3s;
+}
+
+.quiz-option:hover {
+    border-color: var(--primary);
+    background: rgba(118, 255, 122, 0.06);
+}
+
+.quiz-option.selected {
+    border-color: var(--primary);
+    background: rgba(118, 255, 122, 0.1);
+}
+
+.quiz-option.correct {
+    border-color: var(--primary);
+    background: rgba(118, 255, 122, 0.12);
+}
+
+.quiz-option.wrong {
+    border-color: var(--danger);
+    background: rgba(255, 107, 107, 0.1);
+}
+
+.option-letter {
+    width: 35px;
+    height: 35px;
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--card);
+
+    font-weight: 700;
+}
+
+/* ==========================================
+   GAME BOARD
+========================================== */
+
+.game-board {
+    display: grid;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.memory-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.memory-card {
+    aspect-ratio: 1;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #183a22,
+        #0c2113
+    );
+
+    border: 1px solid var(--border);
+
+    color: var(--primary);
+
+    font-size: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.3s;
+}
+
+.memory-card:hover {
+    border-color: var(--primary);
+    transform: scale(1.04);
+}
+
+.memory-card.flipped {
+    background: rgba(118, 255, 122, 0.12);
+}
+
+.memory-card.matched {
+    background: rgba(118, 255, 122, 0.15);
+    border-color: var(--primary);
+}
+
+/* ==========================================
+   WORD SEARCH
+========================================== */
+
+.word-search-grid {
+    display: grid;
+
+    grid-template-columns: repeat(10, 1fr);
+
+    gap: 5px;
+
+    max-width: 500px;
+}
+
+.word-cell {
+    aspect-ratio: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 7px;
+
+    color: var(--text);
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.word-cell:hover {
+    background: rgba(118, 255, 122, 0.1);
+}
+
+.word-cell.selected {
+    background: var(--primary);
+    color: #07110c;
+}
+
+.word-cell.found {
+    background: rgba(118, 255, 122, 0.15);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* ==========================================
+   TABLES
+========================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    color: var(--text-muted);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    padding: 15px;
+
+    text-align: left;
+
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 15px;
+
+    font-size: 13px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+tr:hover td {
+    background: rgba(118, 255, 122, 0.025);
+}
+
+/* ==========================================
+   FORMS
+========================================== */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--text-secondary);
+}
+
+.form-control {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    background: var(--background-secondary);
+
+    border: 1px solid var(--border);
+
+    border-radius: 11px;
+
+    color: var(--text);
+
+    outline: none;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(118, 255, 122, 0.07);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+/* ==========================================
+   MODAL
+========================================== */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal {
+    width: 100%;
+    max-width: 550px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border-hover);
+
+    border-radius: 22px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 20px 80px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+}
+
+.modal-close {
+    width: 35px;
+    height: 35px;
+
+    border-radius: 10px;
+
+    background: var(--background-secondary);
+
+    color: var(--text-secondary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    color: var(--danger);
+}
+
+/* ==========================================
+   TOAST
+========================================== */
+
+.toast {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    padding: 15px 20px;
+
+    background: #14251a;
+
+    border: 1px solid var(--border-hover);
+
+    border-radius: 13px;
+
+    color: var(--text);
+
+    box-shadow: var(--shadow);
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    z-index: 10001;
+
+    animation: toastIn 0.4s ease;
+}
+
+.toast i {
+    color: var(--primary);
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   EMPTY STATES
+========================================== */
+
+.empty-state {
+    text-align: center;
+
+    padding: 60px 25px;
+}
+
+.empty-state-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* ==========================================
+   EARTH ANIMATION
+========================================== */
+
+.earth-decoration {
+    position: fixed;
+
+    right: 30px;
+    bottom: 25px;
+
+    width: 120px;
+    height: 120px;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    opacity: 0.5;
+}
+
+.earth-orbit {
+    position: absolute;
+
+    inset: -15px;
+
+    border: 1px solid rgba(118, 255, 122, 0.12);
+
+    border-radius: 50%;
+
+    animation: orbitRotate 25s linear infinite;
+}
+
+.earth-glow {
+    position: absolute;
+
+    inset: -20px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(118, 255, 122, 0.15),
+        transparent 70%
+    );
+
+    animation: earthPulse 4s ease-in-out infinite;
+}
+
+.earth {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            #78ff90,
+            #238843 40%,
+            #0a4422 70%,
+            #051a0b
+        );
+
+    box-shadow:
+        0 0 25px rgba(118, 255, 122, 0.25),
+        inset -15px -15px 25px rgba(0, 0, 0, 0.5),
+        inset 8px 8px 20px rgba(118, 255, 122, 0.15);
+
+    animation: earthRotate 20s linear infinite;
+}
+
+.earth::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        radial-gradient(
+            ellipse at 30% 35%,
+            rgba(160, 255, 160, 0.8) 0 8%,
+            transparent 9%
+        ),
+        radial-gradient(
+            ellipse at 60% 60%,
+            rgba(100, 220, 120, 0.6) 0 12%,
+            transparent 13%
+        ),
+        radial-gradient(
+            ellipse at 70% 25%,
+            rgba(180, 255, 180, 0.6) 0 7%,
+            transparent 8%
+        );
+
+    opacity: 0.8;
+}
+
+@keyframes earthRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes orbitRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes earthPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 0.9;
+    }
+}
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    padding: 30px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        #299d47
+    );
+
+    color: #06130a;
+
+    font-size: 35px;
+    font-weight: 800;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: var(--green-glow);
+}
+
+.profile-details h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+
+    margin-bottom: 8px;
+}
+
+.profile-details p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* ==========================================
+   ACHIEVEMENTS
+========================================== */
+
+.achievement-card {
+    text-align: center;
+
+    padding: 25px;
+}
+
+.achievement-icon {
+    width: 75px;
+    height: 75px;
+
+    border-radius: 50%;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+
+    background: rgba(118, 255, 122, 0.1);
+    color: var(--primary);
+}
+
+.achievement-card.locked {
+    opacity: 0.5;
+    filter: grayscale(0.7);
+}
+
+.achievement-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.achievement-card p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* ==========================================
+   SETTINGS
+========================================== */
+
+.settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.settings-item:last-child {
+    border-bottom: none;
+}
+
+.settings-info h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.settings-info p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* ==========================================
+   TOGGLE
+========================================== */
+
+.toggle {
+    width: 48px;
+    height: 26px;
+
+    border-radius: 30px;
+
+    background: #24372a;
+
+    position: relative;
+
+    transition: 0.3s;
+
+    cursor: pointer;
+}
+
+.toggle::after {
+    content: "";
+
+    position: absolute;
+
+    width: 20px;
+    height: 20px;
+
+    top: 3px;
+    left: 3px;
+
+    background: #fff;
+
+    border-radius: 50%;
+
+    transition: 0.3s;
+}
+
+.toggle.active {
+    background: var(--primary-dark);
+}
+
+.toggle.active::after {
+    transform: translateX(22px);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.float {
+    animation: floating 5s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1200px) {
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .welcome-earth {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+@media (max-width: 900px) {
+    :root {
+        --sidebar-width: 220px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .welcome-card h1 {
+        font-size: 29px;
+    }
+
+    .welcome-earth {
+        opacity: 0.5;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 10px;
+    }
+
+    .logo-text,
+    .sidebar-section-title,
+    .nav-item span,
+    .sidebar-bottom .nav-item span {
+        display: none;
+    }
+
+    .logo-container {
+        justify-content: center;
+        padding: 5px;
+    }
+
+    .nav-item {
+        justify-content: center;
+        padding: 14px 8px;
+    }
+
+    .nav-item i {
+        font-size: 20px;
+    }
+
+    :root {
+        --sidebar-width: 75px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .topbar-right {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-card {
+        padding: 25px;
+    }
+
+    .welcome-card h1 {
+        font-size: 25px;
+    }
+
+    .welcome-earth {
+        width: 110px;
+        height: 110px;
+
+        right: 10px;
+        bottom: 10px;
+        top: auto;
+
+        transform: none;
+
+        opacity: 0.3;
+    }
+
+    .stat-value {
+        font-size: 28px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .earth-decoration {
+        width: 75px;
+        height: 75px;
+
+        right: 10px;
+        bottom: 10px;
+    }
+}
+
+@media (max-width: 450px) {
+    .topbar-left h1 {
+        font-size: 24px;
+    }
+
+    .welcome-card h1 {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .memory-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .word-search-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+
+    .modal {
+        padding: 20px;
+    }
+}
+
+/* ==========================================
+   UTILITY CLASSES
+========================================== */
+
+.text-green {
+    color: var(--primary);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mt-30 {
+    margin-top: 30px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.mb-30 {
+    margin-bottom: 30px;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gap-10 {
+    gap: 10px;
+}
+
+.gap-20 {
+    gap: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+/* =========================================
+   ECOQUEST LAYOUT FIX
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body {
+    background: #06110b;
+    color: #e8f5ec;
+}
+
+
+/* =========================================
+   MAIN APP LAYOUT
+========================================= */
+
+.app-shell {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    z-index: 100;
+
+    padding: 24px 18px;
+
+    background: #07170e;
+    border-right: 1px solid #193d27;
+
+    overflow-y: auto;
+}
+
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 30px;
+}
+
+.brand-mark {
+    font-size: 25px;
+}
+
+.brand-name {
+    font-family: "Manrope", sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    color: #f0fff4;
+}
+
+
+/* USER */
+
+.profile-mini {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px;
+
+    background: #10251a;
+    border: 1px solid #1b3b28;
+    border-radius: 14px;
+
+    margin-bottom: 25px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #55e77a,
+        #16a34a
+    );
+
+    color: #06200e;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-info b {
+    font-size: 14px;
+}
+
+.profile-info small {
+    font-size: 12px;
+    color: #9ab7a2;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    width: 100%;
+}
+
+.nav-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    color: #72927c;
+
+    margin: 20px 0 8px;
+}
+
+
+/* FORCE LINKS TO BE VERTICAL */
+
+.nav-link {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 12px 14px;
+
+    text-decoration: none !important;
+
+    color: #b7cbbd !important;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+.nav-link:hover {
+    background: #142e1d;
+    color: #8cff9c !important;
+    transform: translateX(3px);
+}
+
+.nav-link.active {
+    background: linear-gradient(
+        90deg,
+        #164b29,
+        #10351e
+    );
+
+    color: #7cff91 !important;
+
+    border: 1px solid #245c34;
+}
+
+.nav-icon {
+    width: 22px;
+    min-width: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================================
+   SIDEBAR BOTTOM
+========================================= */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.eco-tip {
+    padding: 16px;
+
+    background: linear-gradient(
+        135deg,
+        #10291a,
+        #0b1d12
+    );
+
+    border: 1px solid #1c472b;
+    border-radius: 14px;
+
+    margin-bottom: 15px;
+}
+
+.eco-tip-heading {
+    font-weight: 700;
+    color: #9cffad;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.eco-tip p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #a7c2ad;
+    margin-top: 10px;
+}
+
+
+/* LOGOUT */
+
+.logout-btn {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 14px;
+
+    border: 1px solid #294332;
+    border-radius: 10px;
+
+    background: transparent;
+    color: #b8cbbb;
+
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #182c1e;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main {
+    margin-left: 260px;
+
+    width: calc(100% - 260px);
+    min-width: 0;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #06110b;
+}
+
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.topbar {
+    width: 100%;
+    min-height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 30px;
+
+    background: rgba(7, 22, 13, 0.95);
+
+    border-bottom: 1px solid #1a3c25;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 50;
+}
+
+.crumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 14px;
+}
+
+.crumb-home {
+    color: #9bb5a2;
+}
+
+.crumb-divider {
+    color: #476a50;
+}
+
+#pageTitle {
+    color: #ffffff;
+}
+
+
+/* TOP ACTIONS */
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar.small {
+    width: 35px;
+    height: 35px;
+    font-size: 12px;
+}
+
+.icon-btn {
+    position: relative;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #23432d;
+    border-radius: 12px;
+
+    background: #102219;
+    color: #d8eadc;
+
+    cursor: pointer;
+}
+
+.notification-dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+
+    width: 7px;
+    height: 7px;
+
+    background: #65ff84;
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   CONTENT AREA
+========================================= */
+
+.content {
+    width: 100%;
+    min-width: 0;
+
+    padding: 30px;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   DASHBOARD HERO
+========================================= */
+
+.hero,
+.welcome-banner,
+.dashboard-hero {
+    position: relative;
+
+    width: 100%;
+
+    min-height: 280px;
+
+    padding: 40px;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+
+    background: linear-gradient(
+        135deg,
+        #123821,
+        #092014,
+        #06170d
+    );
+
+    border: 1px solid #1e5030;
+}
+
+
+/* HERO TEXT */
+
+.hero h1,
+.welcome-banner h1,
+.dashboard-hero h1 {
+    position: relative;
+    z-index: 2;
+
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+
+    color: #f2fff4;
+}
+
+.hero h1 span,
+.welcome-banner h1 span,
+.dashboard-hero h1 span {
+    color: #66ff86;
+}
+
+.hero p,
+.welcome-banner p,
+.dashboard-hero p {
+    position: relative;
+    z-index: 2;
+
+    max-width: 550px;
+
+    color: #b5d1bd;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   EARTH DECORATION
+========================================= */
+/* =========================================
+   SINGLE LARGE EARTH 🌍
+   No extra orbit / no extra globe
+========================================= */
+
+.earth-decoration {
+    position: fixed;
+    right: -20px;
+    bottom: -30px;
+
+    width: 420px;
+    height: 420px;
+
+    z-index: 4;
+    pointer-events: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Remove the extra orbit */
+.earth-orbit {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    box-shadow: none;
+    animation: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Remove extra glow rings */
+.earth-glow {
+    width: 100%;
+    height: 100%;
+
+    background: transparent;
+    box-shadow: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ONE LARGE EARTH */
+.earth {
+    font-size: 350px;
+    display: inline-block;
+
+    animation: earthRotate 20s linear infinite;
+
+    filter:
+        drop-shadow(-25px 20px 35px rgba(0, 0, 0, 0.9))
+        drop-shadow(0 0 35px rgba(35, 200, 90, 0.2));
+}
+
+/* Only the Earth rotates */
+@keyframes earthRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .earth-decoration {
+        width: 300px;
+        height: 300px;
+        right: -30px;
+        bottom: -20px;
+    }
+
+    .earth {
+        font-size: 250px;
+    }
+}
+
+@media (max-width: 600px) {
+    .earth-decoration {
+        width: 200px;
+        height: 200px;
+        right: -50px;
+        bottom: -30px;
+        opacity: 0.6;
+    }
+
+    .earth {
+        font-size: 170px;
+    }
+}
+
+
+/* THE ROTATING EARTH 🌍 */
+
+.earth {
+    display: inline-block;
+
+    font-size: 100px;
+
+    transform-origin: center center;
+
+    animation: globeSpin 8s linear infinite;
+
+    filter: drop-shadow(
+        0 0 25px rgba(74, 255, 126, 0.45)
+    );
+}
+
+
+/* EARTH ROTATION */
+
+@keyframes globeSpin {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* ORBIT PULSE */
+
+@keyframes orbitPulse {
+
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+}
+
+
+/* =========================================
+   FALLING LEAVES
+========================================= */
+
+#leaves-container {
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+.leaf {
+    position: absolute;
+
+    top: -40px;
+
+    animation: leafFall linear forwards;
+
+    pointer-events: none;
+}
+
+@keyframes leafFall {
+
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(50vh) rotate(180deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+
+}
+
+
+/* =========================================
+   DASHBOARD CARDS
+========================================= */
+
+.card,
+.stat-card,
+.dashboard-card {
+    background: linear-gradient(
+        145deg,
+        #10271a,
+        #09180f
+    );
+
+    border: 1px solid #1b3c26;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    color: #e6f5e9;
+}
+
+.card:hover,
+.stat-card:hover,
+.dashboard-card:hover {
+    border-color: #3c8a50;
+
+    transform: translateY(-3px);
+
+    transition: 0.25s ease;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+    font-family: inherit;
+}
+
+.primary-btn,
+.btn-primary {
+    background: linear-gradient(
+        135deg,
+        #36d96b,
+        #16a34a
+    );
+
+    color: #04140a;
+
+    border: none;
+
+    padding: 12px 20px;
+
+    border-radius: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.primary-btn:hover,
+.btn-primary:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(44, 211, 94, 0.25);
+}
+
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+.mobile-menu {
+    display: none;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #23432d;
+    border-radius: 10px;
+
+    background: #102219;
+    color: white;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 240px;
+        min-width: 240px;
+    }
+
+    .main {
+        margin-left: 240px;
+        width: calc(100% - 240px);
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .earth-decoration {
+        right: 20px;
+        bottom: 20px;
+
+        transform: scale(0.8);
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .mobile-menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .topbar {
+        padding: 15px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .hero,
+    .welcome-banner,
+    .dashboard-hero {
+        padding: 25px;
+        min-height: 250px;
+    }
+
+    .earth-decoration {
+        right: -20px;
+        bottom: -20px;
+
+        transform: scale(0.65);
+        opacity: 0.5;
+    }
+
+}
+/* =========================================
+   REALISTIC ROTATING EARTH 🌍
+========================================= */
+
+.earth-decoration {
+    position: fixed;
+
+    right: -120px;
+    bottom: -120px;
+
+    width: 650px;
+    height: 650px;
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+/* EARTH SPHERE */
+
+.earth-planet {
+
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    background-size: 200% 100%;
+
+    background-position: 0% center;
+
+    animation: earthSurfaceRotate 40s linear infinite;
+
+    box-shadow:
+
+        inset -80px -20px 100px rgba(0, 0, 0, 0.95),
+
+        inset 30px 10px 60px rgba(255, 255, 255, 0.15),
+
+        0 0 40px rgba(65, 255, 120, 0.15),
+
+        0 0 100px rgba(30, 180, 70, 0.08);
+
+}
+
+
+/* TEXTURE ROTATION */
+
+@keyframes earthSurfaceRotate {
+
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 200% center;
+    }
+
+}
+
+
+/* ATMOSPHERE */
+
+.earth-planet::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
+    z-index: 2;
+
+    border: 2px solid rgba(110, 210, 255, 0.15);
+
+    box-shadow:
+
+        inset 0 0 25px rgba(100, 200, 255, 0.4),
+
+        0 0 25px rgba(80, 180, 255, 0.2);
+
+}
+
+
+/* DARK SIDE SHADOW */
+
+.earth-shadow {
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
+    z-index: 3;
+
+    background: linear-gradient(
+
+        90deg,
+
+        transparent 30%,
+
+        rgba(0, 0, 0, 0.15) 45%,
+
+        rgba(0, 0, 0, 0.65) 65%,
+
+        rgba(0, 0, 0, 0.95) 100%
+
+    );
+
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+
+    .earth-decoration {
+
+        width: 500px;
+        height: 500px;
+
+        right: -100px;
+        bottom: -100px;
+
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .earth-decoration {
+
+        width: 350px;
+        height: 350px;
+
+        right: -120px;
+        bottom: -80px;
+
+        opacity: 0.65;
+
+    }
+
+}
+/* FIX: Prevent blank modal from covering EcoQuest */
+
+#modalOverlay {
+    display: none !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#modalOverlay.active {
+    display: flex !important;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+/* ===============================
+   ECOQUEST EARTH FIX
+================================ */
+
+.earth-decoration {
+    position: fixed;
+    right: -180px;
+    bottom: -180px;
+    width: 500px;
+    height: 500px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+}
+
+.earth-planet {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.app-shell {
+    position: relative;
+    z-index: 2;
+}
+
+.main {
+    position: relative;
+    z-index: 2;
+}
+
+.content {
+    position: relative;
+    z-index: 3;
+}
+
+/* Keep sidebar above everything */
+.sidebar {
+    position: relative;
+    z-index: 10;
+}
+
+/* Keep the topbar readable */
+.topbar {
+    position: relative;
+    z-index: 5;
+}
+
+/* Responsive Earth */
+@media (max-width: 768px) {
+    .earth-decoration {
+        width: 300px;
+        height: 300px;
+        right: -120px;
+        bottom: -100px;
+        opacity: 0.2;
+    }
+}
+
+/* =========================================
+   ECOQUEST LAYOUT FIX
+   ========================================= */
+
+#content {
+    width: 100%;
+    max-width: none !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+
+.fade-in {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.leaderboard-page {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Leaderboard hero */
+.leaderboard-hero {
+    width: 100%;
+    min-height: 220px;
+    padding: 45px;
+    margin-bottom: 30px;
+    border-radius: 25px;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(135deg,
+            rgba(25, 90, 48, 0.45),
+            rgba(5, 30, 18, 0.9));
+
+    border: 1px solid rgba(76, 175, 80, 0.2);
+
+    display: flex;
+    align-items: center;
+}
+
+.leaderboard-hero h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    margin-bottom: 15px;
+}
+
+.leaderboard-hero p {
+    font-size: 17px;
+    max-width: 800px;
+    line-height: 1.7;
+}
+
+/* Two leaderboard columns */
+.leaderboard-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    width: 100%;
+    align-items: start;
+}
+
+.leaderboard-section {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Your ranking */
+.your-ranking-card {
+    width: 100%;
+    margin-top: 30px;
+    box-sizing: border-box;
+}
+
+.your-ranking-content {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px 0;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .leaderboard-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .leaderboard-hero {
+        padding: 25px;
+        min-height: auto;
+    }
+
+    .your-ranking-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* ==========================================
+   FINAL ECOQUEST MAIN LAYOUT FIX
+========================================== */
+
+/* Main application wrapper */
+.app-shell,
+.app-container {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px !important;
+    min-width: 260px !important;
+    max-width: 260px !important;
+
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+/* MAIN AREA — prevent double spacing */
+.main,
+.main-content {
+    margin-left: 260px !important;
+    padding-left: 30px !important;
+
+    width: calc(100% - 260px) !important;
+    max-width: none !important;
+
+    min-width: 0 !important;
+    flex: 1 !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Remove extra margins from nested containers */
+.content,
+#content,
+.content-wrapper,
+.page-content {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    box-sizing: border-box !important;
+}
+
+/* Avoid accidental double padding */
+.content-wrapper {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Topbar should use the full available area */
+.topbar {
+    width: 100% !important;
+    margin-left: 0 !important;
+}
+
+/* Page content */
+.fade-in {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+}
+
+/* Leaderboard */
+.leaderboard-page {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+.leaderboard-columns {
+    width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 1000px) {
+    .leaderboard-columns {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 75px !important;
+        min-width: 75px !important;
+        max-width: 75px !important;
+    }
+
+    .main,
+    .main-content {
+        margin-left: 75px !important;
+        width: calc(100% - 75px) !important;
+        padding: 20px 15px !important;
+    }
+}
+
+/* ============================================
+   ECOQUEST - FINAL LAYOUT CORRECTION
+============================================ */
+
+html,
+body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Main app */
+.app-shell {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+
+    width: 260px !important;
+    min-width: 260px !important;
+
+    height: 100vh;
+    z-index: 100;
+
+    overflow-y: auto;
+}
+
+/* Main content */
+.main {
+    position: relative;
+
+    margin-left: 260px !important;
+
+    width: calc(100% - 260px) !important;
+    min-height: 100vh;
+
+    padding: 30px !important;
+
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+}
+
+/* Header */
+.main .topbar {
+    width: 100%;
+    margin: 0 0 30px 0;
+}
+
+/* Dynamic content */
+#content {
+    display: block;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Rendered page */
+#content > .fade-in {
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+}
+
+/* All main grids */
+#content .grid {
+    width: 100%;
+    min-width: 0;
+}
+
+#content .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#content .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#content .grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    #content .grid-3,
+    #content .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 75px !important;
+        min-width: 75px !important;
+    }
+
+    .main {
+        margin-left: 75px !important;
+        width: calc(100% - 75px) !important;
+        padding: 20px !important;
+    }
+}
+
+@media (max-width: 550px) {
+    #content .grid-2,
+    #content .grid-3,
+    #content .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 15px !important;
+    }
+}
+/* ==========================================
+   ECOQUEST MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* MAIN APP */
+    .app-shell {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* SIDEBAR - hidden off-screen initially */
+    .sidebar {
+        position: fixed !important;
+
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+
+        width: 270px !important;
+        min-width: 270px !important;
+        max-width: 270px !important;
+
+        height: 100vh;
+
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+
+        z-index: 1000 !important;
+
+        background: #07170e;
+
+        overflow-y: auto;
+    }
+
+    /* OPEN SIDEBAR */
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    /* MAIN CONTENT */
+    .main {
+        margin-left: 0 !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        padding: 15px !important;
+
+        min-width: 0;
+    }
+
+    /* TOPBAR */
+    .topbar {
+        width: 100% !important;
+        padding: 12px !important;
+    }
+
+    /* CONTENT */
+    #content {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* DASHBOARD GRIDS */
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* WELCOME SECTION */
+    .welcome-card,
+    .hero-section,
+    .dashboard-hero {
+        padding: 22px !important;
+    }
+
+    /* HEADINGS */
+    h1 {
+        font-size: clamp(24px, 6vw, 34px);
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    /* CARDS */
+    .card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* TABLES */
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    /* BUTTONS */
+    button {
+        max-width: 100%;
+    }
+
+    /* MODALS */
+    .modal {
+        width: calc(100% - 24px) !important;
+        max-width: 100% !important;
+        margin: 12px;
+    }
+}
+
+
+/* SMALL PHONES */
+@media (max-width: 480px) {
+
+    .main {
+        padding: 12px !important;
+    }
+
+    .grid-4,
+    .grid-3,
+    .grid-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .welcome-card,
+    .hero-section,
+    .dashboard-hero {
+        padding: 18px !important;
+    }
+
+    .stat-card {
+        padding: 18px !important;
+    }
+
+    .topbar {
+        gap: 8px;
+    }
+
+    .earth-decoration {
+        width: 220px !important;
+        height: 220px !important;
+        opacity: 0.15 !important;
+    }
+}
