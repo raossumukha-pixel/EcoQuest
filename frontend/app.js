@@ -77,7 +77,7 @@ async function renderAnalytics() {
     const token = localStorage.getItem("ecoquestToken");
     content.innerHTML = `<div class="fade-in"><button class="btn btn-secondary mb-20" onclick="navigateTo('dashboard')"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</button><div class="card"><p>Loading your EcoQuest analytics...</p></div></div>`;
     try {
-        const response = await fetch("http://localhost:5000/api/analytics", { headers: { Authorization: `Bearer ${token}` } });
+        const response = await fetch("https://ecoquest-lyvg.onrender.com/api/analytics", { headers: { Authorization: `Bearer ${token}` } });
         const data = await response.json();
         if (!response.ok) throw new Error(data.message || "Could not load analytics.");
         const s = data.summary || {};
@@ -121,8 +121,8 @@ let collegeLeaderboard = [];
 
 async function loadLeaderboardData() {
     const [studentResponse, collegeResponse] = await Promise.all([
-        fetch("http://localhost:5000/api/leaderboard/students"),
-        fetch("http://localhost:5000/api/leaderboard/colleges")
+        fetch("https://ecoquest-lyvg.onrender.com/api/leaderboard/students"),
+        fetch("https://ecoquest-lyvg.onrender.com/api/leaderboard/colleges")
     ]);
     if (!studentResponse.ok || !collegeResponse.ok) {
         throw new Error("Unable to load live leaderboard data.");
@@ -1001,7 +1001,7 @@ async function calculateCarbonFootprint() {
     if (button) { button.disabled = true; button.textContent = "Calculating..."; }
 
     try {
-        const response = await fetch("http://localhost:5000/api/carbon-footprint", {
+        const response = await fetch("https://ecoquest-lyvg.onrender.com/api/carbon-footprint", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -1065,7 +1065,7 @@ async function loadCarbonHistory() {
     const token = localStorage.getItem("ecoquestToken");
     if (!container || !token) return;
     try {
-        const response = await fetch("http://localhost:5000/api/carbon-footprint", {
+        const response = await fetch("https://ecoquest-lyvg.onrender.com/api/carbon-footprint", {
             headers: { "Authorization": `Bearer ${token}` }
         });
         const rows = await response.json();
@@ -1248,7 +1248,7 @@ async function renderMissions() {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/missions"
+            "https://ecoquest-lyvg.onrender.com/api/missions"
         );
 
         if (!response.ok) {
@@ -1812,7 +1812,7 @@ async function submitMission(id) {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/submissions",
+            "https://ecoquest-lyvg.onrender.com/api/submissions",
             {
                 method: "POST",
 
@@ -4438,7 +4438,7 @@ async function finishQuiz() {
     try {
         const token = localStorage.getItem("ecoquestToken");
         if (token && String(state.currentUser.role || "").toLowerCase() === "student") {
-            const response = await fetch("http://localhost:5000/api/learning/quiz-attempts", {
+            const response = await fetch("https://ecoquest-lyvg.onrender.com/api/learning/quiz-attempts", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -4572,7 +4572,7 @@ async function renderLearningPath() {
     }
 
     try {
-        const response = await fetch("http://localhost:5000/api/learning/summary", {
+        const response = await fetch("https://ecoquest-lyvg.onrender.com/api/learning/summary", {
             headers: { "Authorization": `Bearer ${token}` }
         });
         const result = await response.json();
@@ -5370,7 +5370,7 @@ function switchRole(role) {
 async function loadNotifications() {
     const token = localStorage.getItem("ecoquestToken");
     if (!token) return [];
-    const response = await fetch("http://localhost:5000/api/notifications", {
+    const response = await fetch("https://ecoquest-lyvg.onrender.com/api/notifications", {
         headers: { Authorization: `Bearer ${token}` }
     });
     if (!response.ok) throw new Error("Unable to load notifications.");
@@ -5399,7 +5399,7 @@ function updateNotificationBadge() {
 async function markNotificationRead(id) {
     const token = localStorage.getItem("ecoquestToken");
     try {
-        const response = await fetch(`http://localhost:5000/api/notifications/${encodeURIComponent(id)}/read`, {
+        const response = await fetch(`https://ecoquest-lyvg.onrender.com/api/notifications/${encodeURIComponent(id)}/read`, {
             method: "PATCH", headers: { Authorization: `Bearer ${token}` }
         });
         if (!response.ok) throw new Error("Unable to update notification.");
@@ -5411,7 +5411,7 @@ async function markNotificationRead(id) {
 async function clearNotifications() {
     const token = localStorage.getItem("ecoquestToken");
     try {
-        const response = await fetch("http://localhost:5000/api/notifications", {
+        const response = await fetch("https://ecoquest-lyvg.onrender.com/api/notifications", {
             method: "DELETE", headers: { Authorization: `Bearer ${token}` }
         });
         if (!response.ok) throw new Error("Unable to clear notifications.");
@@ -5647,12 +5647,12 @@ async function syncStudentData() {
     try {
         const [submissionsResponse, leaderboardResponse] =
             await Promise.all([
-                fetch("http://localhost:5000/api/submissions/my", {
+                fetch("https://ecoquest-lyvg.onrender.com/api/submissions/my", {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
                 }),
-                fetch("http://localhost:5000/api/leaderboard/students")
+                fetch("https://ecoquest-lyvg.onrender.com/api/leaderboard/students")
             ]);
 
         if (!submissionsResponse.ok) {
@@ -5751,7 +5751,7 @@ state.missionsSubmitted = state.submittedMissions.length;
 
 async function loadBackendMissions() {
     try {
-        const response = await fetch("http://localhost:5000/api/missions");
+        const response = await fetch("https://ecoquest-lyvg.onrender.com/api/missions");
 
         if (!response.ok) {
             throw new Error("Failed to fetch missions");
@@ -5774,7 +5774,7 @@ async function loadBackendMissions() {
 // ECOQUEST AUTHENTICATION - FRONTEND
 // ============================================
 
-const AUTH_API = "http://localhost:5000/api/auth";
+const AUTH_API = "https://ecoquest-lyvg.onrender.com/api/auth";
 
 
 function showAuthModal() {
@@ -5883,7 +5883,7 @@ async function loadCollegeOptions() {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/colleges"
+            "https://ecoquest-lyvg.onrender.com/api/colleges"
         );
 
         const colleges = await response.json();
@@ -6093,7 +6093,7 @@ async function renderStaffRequests() {
     content.innerHTML = `<div class="card"><h2>Loading staff requests...</h2></div>`;
 
     try {
-        const response = await fetch("http://localhost:5000/api/staff-requests/pending", {
+        const response = await fetch("https://ecoquest-lyvg.onrender.com/api/staff-requests/pending", {
             headers: { Authorization: `Bearer ${token}` }
         });
         const requests = await response.json();
@@ -6163,7 +6163,7 @@ async function reviewStaffRequest(requestId, action) {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/staff-requests/${requestId}/${action}`,
+            `https://ecoquest-lyvg.onrender.com/api/staff-requests/${requestId}/${action}`,
             {
                 method: "POST",
                 headers: {
@@ -6207,7 +6207,7 @@ async function renderTeacherReviews() {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/submissions/pending",
+            "https://ecoquest-lyvg.onrender.com/api/submissions/pending",
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -6340,7 +6340,7 @@ async function verifyStudentSubmission(id, status) {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/submissions/${id}/verify`,
+            `https://ecoquest-lyvg.onrender.com/api/submissions/${id}/verify`,
             {
                 method: "POST",
                 headers: {
