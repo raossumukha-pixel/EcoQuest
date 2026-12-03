@@ -1475,16 +1475,24 @@ app.get("/api/analytics", authenticateToken, async (req, res) => {
              WHERE 1=1${scope}`,
             scopeParams
         );
-        const [monthly] = await db.execute(
-            `SELECT DATE_FORMAT(ms.submitted_at, '%b %Y') AS month,
-                    COUNT(*) AS submissions,
-                    SUM(CASE WHEN LOWER(ms.status)='approved' THEN 1 ELSE 0 END) AS approved
-             FROM mission_submissions ms JOIN users u ON u.user_id=ms.student_id
-             WHERE ms.submitted_at >= DATE_SUB(CURDATE(), INTERVAL 5 MONTH)${scope}
-             GROUP BY YEAR(ms.submitted_at), MONTH(ms.submitted_at)
-             ORDER BY YEAR(ms.submitted_at), MONTH(ms.submitted_at)`,
-            scopeParams
-        );
+        
+const [monthly] = await db.execute(
+    `SELECT DATE_FORMAT(ms.submitted_at, '%b %Y') AS month,
+            COUNT(*) AS submissions,
+            SUM(CASE WHEN LOWER(ms.status)='approved' THEN 1 ELSE 0 END) AS approved
+     FROM mission_submissions ms
+     JOIN users u ON u.user_id = ms.student_id
+     WHERE ms.submitted_at >= DATE_SUB(CURDATE(), INTERVAL 5 MONTH)${scope}
+     GROUP BY
+        YEAR(ms.submitted_at),
+        MONTH(ms.submitted_at),
+        DATE_FORMAT(ms.submitted_at, '%b %Y')
+     ORDER BY
+        YEAR(ms.submitted_at),
+        MONTH(ms.submitted_at)`,
+    scopeParams
+);
+
         let topStudents = [];
         if (!isStudent) {
             const [leaders] = await db.execute(
